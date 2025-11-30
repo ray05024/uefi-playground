@@ -1,0 +1,29 @@
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = MyApp
+  FILE_GUID                      = 1A1993B2-1EFA-4FEC-AA10-123456789000
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  MyApp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MyPkg/MyPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DevicePathLib
+  MemoryAllocationLib
+  PrintLib
+  BaseLib
+  BaseMemoryLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+

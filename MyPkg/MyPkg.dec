@@ -1,0 +1,15 @@
+[Defines]
+  DEC_SPECIFICATION = 0x00010017
+  PACKAGE_NAME      = MyPkg
+  PACKAGE_GUID      = 12345678-1234-1234-1234-123456789abc
+  PACKAGE_VERSION   = 0.1
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  UefiApplicationEntryPoint|MdePkg/MdePkg.dec
+  UefiLib                  |MdePkg/MdePkg.dec
+  UefiBootServicesTableLib |MdePkg/MdePkg.dec
+  PrintLib                 |MdePkg/MdePkg.dec
+
