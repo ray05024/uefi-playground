@@ -8,8 +8,22 @@
   Include
 
 [LibraryClasses]
-  UefiApplicationEntryPoint|MdePkg/MdePkg.dec
-  UefiLib                  |MdePkg/MdePkg.dec
-  UefiBootServicesTableLib |MdePkg/MdePkg.dec
-  PrintLib                 |MdePkg/MdePkg.dec
+  UefiApplicationEntryPoint
+  UefiDriverEntryPoint
+  UefiLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  PrintLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DevicePathLib
+  DebugLib
+  PcdLib
+
+[Guids]
+  gMyConfigProtocolGuid = { 0x12345678, 0x9abc, 0xdef0, { 0x11, 0x22, 0x33, 0x44, 0xaa, 0xbb, 0xcc, 0xdd }}
+
+[Protocols]
+  gMyConfigProtocolGuid = { 0x12345678, 0x9abc, 0xdef0, { 0x11, 0x22, 0x33, 0x44, 0xaa, 0xbb, 0xcc, 0xdd }}
 

@@ -23,6 +23,8 @@
   RegisterFilterLib | MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf
   StackCheckLib            | MdePkg/Library/StackCheckLib/StackCheckLib.inf
   StackCheckFailureHookLib | MdePkg/Library/StackCheckFailureHookLibNull/StackCheckFailureHookLibNull.inf
+  UefiDriverEntryPoint | MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint.inf
+  MyConfigProtocolGuidLib|MyPkg/Guid/MyConfigProtocolGuid.inf
 
 [Packages]
   MdePkg/MdePkg.dec
@@ -31,4 +33,4 @@
 
 [Components]
   MyPkg/Application/MyApp.inf
-
+  MyPkg/Driver/MySimpleDriver.inf

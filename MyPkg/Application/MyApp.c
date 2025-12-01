@@ -5,6 +5,7 @@
 #include <Library/UefiRuntimeServicesTableLib.h>
 #include <Library/DevicePathLib.h>
 #include <Protocol/LoadedImage.h>
+#include <MyConfigProtocol.h>
 
 VOID WaitKey() {
     EFI_INPUT_KEY Key;
@@ -24,6 +25,7 @@ VOID DrawMenu() {
     Print(L"   1. Show System Info\n");
     Print(L"   2. Show Memory Map\n");
     Print(L"   3. Reboot System\n");
+    Print(L"   4. Test Custom Protocol\n");
     Print(L"   0. Exit to Shell\n\n");
 
     Print(L"----------------------------------------\n");
@@ -129,6 +131,36 @@ VOID ShowMemoryMap() {
     WaitKey();
 }
 
+// Protocol
+VOID TestCustomProtocol(VOID)
+{
+    EFI_STATUS Status;
+    MY_CONFIG_PROTOCOL *Cfg;
+    UINTN Value;
+
+    Status = gBS->LocateProtocol(&gMyConfigProtocolGuid, NULL, (VOID**)&Cfg);
+
+    if (EFI_ERROR(Status)) {
+        Print(L"Cannot locate MY_CONFIG_PROTOCOL: %r\n", Status);
+        WaitKey();
+        return;
+    }
+
+    // Get current value
+    Cfg->GetValue(Cfg, &Value);
+    Print(L"[MyConfigProtocol] Current Value = %u\n", Value);
+
+    // increment
+    Cfg->SetValue(Cfg, Value + 1);
+
+    // read again
+    Cfg->GetValue(Cfg, &Value);
+    Print(L"[MyConfigProtocol] New Value = %u\n", Value);
+
+    WaitKey();
+}
+
+
 EFI_STATUS EFIAPI UefiMain(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *SystemTable) {
     EFI_STATUS Status;
     EFI_INPUT_KEY Key;
@@ -157,7 +189,11 @@ EFI_STATUS EFIAPI UefiMain(IN EFI_HANDLE ImageHandle, IN EFI_SYSTEM_TABLE *Syste
                 gRT->ResetSystem(EfiResetCold, EFI_SUCCESS, 0, NULL);
                 break;
 
-            case L'0':
+    	    case L'4':
+    		TestCustomProtocol();
+    		break;		
+	    
+	    case L'0':
                 Print(L"Exiting MyApp...\n");
                 return EFI_SUCCESS;
 

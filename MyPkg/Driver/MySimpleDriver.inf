@@ -1,0 +1,26 @@
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = MySimpleDriver
+  FILE_GUID                      = bbbbbbbb-aaaa-bbbb-cccc-111122223333
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MySimpleDriverEntry
+
+[Sources]
+  MySimpleDriver.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MyPkg/MyPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DebugLib
+
+[Protocols]
+  gMyConfigProtocolGuid  ## PRODUCES
+
+[Depex]
+  TRUE

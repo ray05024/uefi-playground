@@ -23,6 +23,7 @@
   PrintLib
   BaseLib
   BaseMemoryLib
+  MyConfigProtocolGuidLib
 
 [Protocols]
   gEfiLoadedImageProtocolGuid

@@ -1,0 +1,15 @@
+[Defines]
+  INF_VERSION         = 0x00010017
+  BASE_NAME           = MyConfigProtocolGuid
+  FILE_GUID           = 88888888-9999-aaaa-bbbb-cccccccccccc
+  MODULE_TYPE         = BASE
+  VERSION_STRING      = 1.0
+  LIBRARY_CLASS       = MyConfigProtocolGuidLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MyPkg/MyPkg.dec
+
+[Sources]
+  MyConfigProtocolGuid.c
+
